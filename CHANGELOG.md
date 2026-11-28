@@ -4,6 +4,27 @@
 
 Versions of this fork. The history of the original edax_runner (5.3.0 and earlier) follows below. The tests and measurements are in [docs/validation/changelog.en.md](docs/validation/changelog.en.md).
 
+## 5.3.0+nikque.22
+
+This release bundles libedax from [Edax 4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35). The tag is `v5.3.0-nikque.22`.
+
+**Changes**
+
+- The evaluation of libedax no longer uses the AVX2 gather instructions (change by Toshihiko Okuhara). With the v3 library for AVX2, the midgame search of Edax takes about 0.90 of the CPU time. (Edax release notes: [nikque.35](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.35/RELEASE-NOTES.md#v455-nikque35))
+- The v4 library for AVX-512 frees the original weight table and uses about 26 MB less memory.
+- As in the previous release, the baseline, v3 and v4 libraries of Windows and Linux and the Apple silicon and Intel libraries of macOS are profile-guided builds for their targets.
+
+**Compatibility**
+
+- Existing `learning_list.txt`, `config.ini`, `eval.dat` and books remain usable.
+- The evaluation uses the weights of each ply from 0 to 59, so the scores of positions with few empty squares change. Learning at a low level may give a book with other contents.
+
+**Not checked**: Speed and memory; runs on real Linux and macOS machines.
+
+[Tests and measurements](docs/validation/changelog.en.md#530nikque22)
+
+---
+
 ## 5.3.0+nikque.21
 
 This release bundles libedax from [Edax 4.5.5 nikque.34](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.34). The tag is `v5.3.0-nikque.21`.

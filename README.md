@@ -206,6 +206,7 @@ Other changes:
 
 | edax_runner | Edax | |
 | :-- | :-- | :-- |
+| [5.3.0+nikque.22](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.22) | [4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35) | libedax with the changes of Toshihiko Okuhara: no AVX2 gather instructions, less memory in the AVX-512 build. |
 | [5.3.0+nikque.21](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.21) | [4.5.5 nikque.34](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.34) | PGO builds of libedax with fixes for book repair, saving and cancellation in threaded search. |
 | [5.3.0+nikque.20](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.20) | [4.5.5 nikque.33](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.33) | libedax update with a new move ordering; `config.ini` the same as nikque.33 |
 | [5.3.0+nikque.19](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.19) | [4.5.5 nikque.32](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.32) | libedax update with a faster exact endgame search |

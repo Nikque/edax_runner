@@ -4,6 +4,27 @@
 
 この fork（[Nikque/edax_runner](https://github.com/Nikque/edax_runner)）の版だけを日本語で載せています。元の edax_runner の履歴（5.3.0 以前）は [CHANGELOG.md](CHANGELOG.md) にあります。テストと実測の記録は [docs/validation/changelog.ja.md](docs/validation/changelog.ja.md) にあります。
 
+## 5.3.0+nikque.22
+
+同梱の libedax を [Edax 4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35) に更新しました。タグは `v5.3.0-nikque.22` です。
+
+**変更**
+
+- libedax の評価関数は AVX2 の gather 命令を使いません（奥原俊彦さんの変更）。AVX2 用の v3 のライブラリで、Edax の中盤の探索の CPU 時間は約 0.90 倍です。（Edax の修正一覧：[nikque.35](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.35/RELEASE-NOTES.ja.md#v455-nikque35)）
+- AVX-512 用の v4 のライブラリは、元の重みの表を解放するので、メモリが約 26 MB 減ります。
+- Windows と Linux の標準版・v3・v4、macOS の Apple silicon 版と Intel 版は、前の版と同じく、各対象のプロファイルを使ってビルドしたライブラリです。
+
+**互換性**
+
+- 既存の `learning_list.txt`、`config.ini`、`eval.dat`、book を引き続き使えます。
+- 評価の重みは 0〜59 手目のそれぞれでその手の値を使うので、空きの少ない局面の評価値が変わります。低い level の学習では、できる book の内容が変わることがあります。
+
+**未確認**：速さとメモリ、Linux・macOS の実機での実行。
+
+[検証記録](docs/validation/changelog.ja.md#530nikque22)
+
+---
+
 ## 5.3.0+nikque.21
 
 同梱の libedax を [Edax 4.5.5 nikque.34](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.34) に更新しました。タグは `v5.3.0-nikque.21` です。
