@@ -6,7 +6,7 @@ source_root=$(cd "$1" && pwd)
 out=$2
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
-commit=4d16210cc91bb99fddaa372dceef8e2ca8990bfc
+commit=2370494c98aa04470c5b7e5170a01ff6fa3b0f2f
 test "$(git -C "$source_root" rev-parse HEAD)" = "$commit"
 
 flags=$(grep -m1 '^flags' /proc/cpuinfo)
