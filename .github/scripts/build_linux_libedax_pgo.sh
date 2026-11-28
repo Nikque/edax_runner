@@ -32,7 +32,7 @@ run_logged() {
     shift
     printf '%q ' "$@" > "$log"
     printf '\n' >> "$log"
-    "$@" >> "$log" 2>&1 || { tail -100 "$log"; return 1; }
+    timeout 600 "$@" >> "$log" 2>&1 || { echo "failed or timed out: $*"; tail -100 "$log"; return 1; }
 }
 
 for arch in x86-64 x86-64-v3 x86-64-v4; do
