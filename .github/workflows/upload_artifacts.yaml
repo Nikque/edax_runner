@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Nikque/edax-reversi-AVX
-          ref: 2370494c98aa04470c5b7e5170a01ff6fa3b0f2f
+          ref: 05e04ed80a6e10d35f44bd15ea2911b5ff58c941
           path: engine
       - name: Train each shared library through libedax
         run: bash .github/scripts/build_linux_libedax_pgo.sh engine linux-pgo
