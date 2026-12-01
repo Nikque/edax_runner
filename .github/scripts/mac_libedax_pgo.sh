@@ -2,7 +2,7 @@
 set -euo pipefail
 abi=$1
 target=$2
-source_id=2370494c98aa04470c5b7e5170a01ff6fa3b0f2f
+source_id=05e04ed80a6e10d35f44bd15ea2911b5ff58c941
 weights_sha=f8b2299612d9fa4414157e70e932636e33111c2602d0c2fc382a7d90ef21b792
 root=$PWD
 test "$(uname -m)" = "$abi"
