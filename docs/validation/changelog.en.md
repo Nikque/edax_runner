@@ -4,6 +4,18 @@
 
 The tests and measurements done for the versions of this fork, moved unchanged from [CHANGELOG.md](../../CHANGELOG.md). What changed in each version is in [CHANGELOG.md](../../CHANGELOG.md).
 
+## 5.3.0+nikque.23
+
+- The engine source is [Edax v4.5.5-nikque.36](https://github.com/Nikque/edax-reversi-AVX/tree/05e04ed80a6e10d35f44bd15ea2911b5ff58c941). Its public API header and the `bin/config.ini` that the bundled `config.ini` comes from are the same as in the previous version. So are the evaluation weights.
+- The three Windows DLLs match the PGO DLLs in the [official release ZIP](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) byte for byte.
+- With the bundled libraries in place, Dart formatting, static analysis and tests, and the sample runs on Linux, Windows and macOS passed in CI. [Dart CI](https://github.com/Nikque/edax_runner/actions/runs/46737812245)
+- Each Linux shared library was instrumented and trained on 19 endgame positions, then linked using the collected profile. All three passed 260 API checks each. The highest glibc symbol version required by these libraries is 2.34. [Linux build and tests](https://github.com/Nikque/edax_runner/actions/runs/46728965155)
+- The Linux training used the same script as 5.3.0+nikque.22 (before self-play was added). The training run stopped twice on runners without AVX-512 and ran on the third attempt.
+- The Apple silicon and Intel shared libraries were profiled and built on native macOS runners. Each passed 260 API checks. [Build and tests of the bundled slices](https://github.com/Nikque/edax_runner/actions/runs/46720951026)
+- Learning with the local executable was not run this time.
+
+---
+
 ## 5.3.0+nikque.22
 
 - The engine source is [Edax v4.5.5-nikque.35](https://github.com/Nikque/edax-reversi-AVX/tree/2370494c98aa04470c5b7e5170a01ff6fa3b0f2f). Its public API header and the `bin/config.ini` that the bundled `config.ini` comes from are the same as in the previous version. So are the evaluation weights.

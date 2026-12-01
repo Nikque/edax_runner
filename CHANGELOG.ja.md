@@ -4,6 +4,26 @@
 
 この fork（[Nikque/edax_runner](https://github.com/Nikque/edax_runner)）の版だけを日本語で載せています。元の edax_runner の履歴（5.3.0 以前）は [CHANGELOG.md](CHANGELOG.md) にあります。テストと実測の記録は [docs/validation/changelog.ja.md](docs/validation/changelog.ja.md) にあります。
 
+## 5.3.0+nikque.23
+
+同梱の libedax を [Edax 4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) に更新しました。タグは `v5.3.0-nikque.23` です。
+
+**変更**
+
+- libedax の選択なしの完全読みは、手を読む順番を nikque.33 の前と同じにします（奥原俊彦さんに知らせていただいた遅れの修正）。fforum-40-59 の完全読みの時間は約 0.94 倍です。（Edax の修正一覧：[nikque.36](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.36/RELEASE-NOTES.ja.md#v455-nikque36)）
+- Windows と Linux の標準版・v3・v4、macOS の Apple silicon 版と Intel 版は、前の版と同じく、各対象のプロファイルを使ってビルドしたライブラリです。
+
+**互換性**
+
+- 既存の `learning_list.txt`、`config.ini`、`eval.dat`、book を引き続き使えます。
+- 中盤の探索の結果は前の版と同じです。選択なしの完全読みではノード数が変わりますが、評価値と最善手は変わりません。
+
+**未確認**：速さとメモリ、Linux・macOS の実機での実行、公開の Windows の実行ファイルでの学習。
+
+[検証記録](docs/validation/changelog.ja.md#530nikque23)
+
+---
+
 ## 5.3.0+nikque.22
 
 同梱の libedax を [Edax 4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35) に更新しました。タグは `v5.3.0-nikque.22` です。

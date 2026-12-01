@@ -4,6 +4,18 @@
 
 この fork の各版で行ったテストと実測の記録です。[CHANGELOG.ja.md](../../CHANGELOG.ja.md) から、そのまま移しました。各版で何が変わったかは [CHANGELOG.ja.md](../../CHANGELOG.ja.md) にあります。
 
+## 5.3.0+nikque.23
+
+- エンジンのソースは [Edax v4.5.5-nikque.36](https://github.com/Nikque/edax-reversi-AVX/tree/05e04ed80a6e10d35f44bd15ea2911b5ff58c941) です。公開 API のヘッダーと、runner が配る `config.ini` の元の `bin/config.ini` は前版と同じです。評価ファイルも同じです。
+- Windows の3本は [公式配布 ZIP](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) の PGO 版の DLL とバイト単位で一致します。
+- 同梱のライブラリを入れた状態で、Dart の整形、静的解析、テストと、Linux・Windows・macOS での見本の実行が CI で通りました。[Dart の CI](https://github.com/Nikque/edax_runner/actions/runs/46737812245)
+- Linux では各共有ライブラリを計測対象にして終盤19局面を解き、収集したプロファイルで最終リンクしました。3本とも API テスト260件に合格しました。ライブラリが要求する glibc シンボルの最高バージョンは 2.34 です。[Linux のビルドとテスト](https://github.com/Nikque/edax_runner/actions/runs/46728965155)
+- Linux の学習は、5.3.0+nikque.22 と同じ台本（自己対局を足す前の物）で行いました。学習の CI は、AVX-512 の無い CPU の runner に当たった2回を止め、3回目で行いました。
+- macOS の Apple silicon と Intel では、それぞれのネイティブランナー上で共有ライブラリを計測して最終ビルドしました。各版の API テスト260件が成功しました。[同梱スライスのビルドとテスト](https://github.com/Nikque/edax_runner/actions/runs/46720951026)
+- ローカルの実行ファイルでの学習は、今回は行っていません。
+
+---
+
 ## 5.3.0+nikque.22
 
 - エンジンのソースは [Edax v4.5.5-nikque.35](https://github.com/Nikque/edax-reversi-AVX/tree/2370494c98aa04470c5b7e5170a01ff6fa3b0f2f) です。公開 API のヘッダーと、runner が配る `config.ini` の元の `bin/config.ini` は前版と同じです。評価ファイルも同じです。

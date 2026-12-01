@@ -4,6 +4,26 @@
 
 Versions of this fork. The history of the original edax_runner (5.3.0 and earlier) follows below. The tests and measurements are in [docs/validation/changelog.en.md](docs/validation/changelog.en.md).
 
+## 5.3.0+nikque.23
+
+This release bundles libedax from [Edax 4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36). The tag is `v5.3.0-nikque.23`.
+
+**Changes**
+
+- Exact searches to the end with no selectivity in libedax order the moves as before nikque.33 again (a fix of a slowdown reported by Toshihiko Okuhara). Solving fforum-40-59 takes about 0.94 times as long. (Edax release notes: [nikque.36](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.36/RELEASE-NOTES.md#v455-nikque36))
+- As in the previous release, the baseline, v3 and v4 libraries of Windows and Linux and the Apple silicon and Intel libraries of macOS are profile-guided builds for their targets.
+
+**Compatibility**
+
+- Existing `learning_list.txt`, `config.ini`, `eval.dat` and books remain usable.
+- The results of midgame searches are the same as in the previous release. Exact searches with no selectivity search other node counts, but their scores and best moves do not change.
+
+**Not checked**: Speed and memory; runs on real Linux and macOS machines; learning with the released Windows executable.
+
+[Tests and measurements](docs/validation/changelog.en.md#530nikque23)
+
+---
+
 ## 5.3.0+nikque.22
 
 This release bundles libedax from [Edax 4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35). The tag is `v5.3.0-nikque.22`.
