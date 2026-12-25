@@ -500,4 +500,59 @@ void main() {
     expect(isUtf16(_bytes('f5d6')), isFalse);
     expect(isUtf16(_bytes('')), isFalse);
   });
+
+  group('the shortcuts for a long list', () {
+    test(
+      'takeEntries takes the same bytes as takeEntry one after the other',
+      () {
+        const lists = [
+          '// a\nf5\n\nf5d6\nfix\n[1 2] f5\nbad',
+          '\u00EF\u00BB\u00BFf5\r\nf5d6\r\nf5\r\n// b\r\nfix\r\n',
+          'f5\n\u00EF\u00BB\u00BFf5d6\nfix\n',
+          'f5\rfix\rf5d6\r',
+          'f5\n\u00EF\u00BB\u00BF// b\nfix\n',
+        ];
+        const texts = [
+          ['f5', 'f5d6', 'fix'],
+          ['f5', 'f5d6', 'f5', 'fix'],
+          ['f5d6', 'f5', 'x'],
+          ['f5', 'fix'],
+          <String>[],
+        ];
+        for (final list in lists) {
+          final bytes = Uint8List.fromList(latin1.encode(list));
+          for (final names in texts) {
+            final reasons = [
+              for (var i = 0; i < names.length; i++) i.isOdd ? 'why' : null,
+            ];
+            final log = BytesBuilder();
+            var rest = bytes;
+            for (var i = 0; i < names.length; i++) {
+              final one = takeEntry(rest, names[i], skipReason: reasons[i]);
+              log.add(one.log);
+              rest = one.rest;
+            }
+            final all = takeEntries(bytes, names, reasons);
+            expect(all.log, log.takeBytes(), reason: '$list $names');
+            expect(all.rest, rest, reason: '$list $names');
+          }
+        }
+      },
+    );
+
+    test('removeTexts notices an edit of any one byte of the list', () {
+      const list = 'f5\n// 0123456789abcdef\nf5d6\n';
+      for (var i = 'f5\n'.length; i < list.length; i++) {
+        final files = _Files(list);
+        final edited = '${list.substring(0, i)}#${list.substring(i + 1)}';
+        files.onStep = (final step) {
+          if (step == 'save' && files.count('save') == 1) {
+            files.edit(edited, sameTime: true);
+          }
+        };
+        final rest = removeTexts(files, ['f5'], [null]);
+        expect(_text(rest), edited.substring('f5\n'.length), reason: '$i');
+      }
+    });
+  });
 }

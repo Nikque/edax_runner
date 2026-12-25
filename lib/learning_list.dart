@@ -160,8 +160,20 @@ TakenEntry takeEntry(
   }
 
   final start = isFirst ? _bomLength(bytes) : entry.start;
-  final log = BytesBuilder(copy: false)
-    ..add(Uint8List.sublistView(bytes, start, entry.start));
+  final log = BytesBuilder(copy: false);
+  _logEntry(log, bytes, start, entry, skipReason);
+  return TakenEntry(log.takeBytes(), _cut(bytes, start, entry.end));
+}
+
+/// Add to [log] what is logged when [entry] is taken out of [bytes] with the lines from [start].
+void _logEntry(
+  final BytesBuilder log,
+  final Uint8List bytes,
+  final int start,
+  final LearningEntry entry,
+  final String? skipReason,
+) {
+  log.add(Uint8List.sublistView(bytes, start, entry.start));
   final terminator = _terminator(bytes, entry.start, entry.end);
   if (skipReason == null) {
     log.add(Uint8List.sublistView(bytes, entry.start, entry.end));
@@ -169,16 +181,18 @@ TakenEntry takeEntry(
   } else {
     log.add(
       latin1.encode(
-        '${_logText(text, skipReason)}${terminator.isEmpty ? '\n' : terminator}',
+        '${_logText(entry.text, skipReason)}${terminator.isEmpty ? '\n' : terminator}',
       ),
     );
   }
-
-  final rest = BytesBuilder(copy: false)
-    ..add(Uint8List.sublistView(bytes, 0, start))
-    ..add(Uint8List.sublistView(bytes, entry.end));
-  return TakenEntry(log.takeBytes(), rest.takeBytes());
 }
+
+/// [bytes] without the bytes from [start] to [end].
+Uint8List _cut(final Uint8List bytes, final int start, final int end) =>
+    (BytesBuilder(copy: false)
+          ..add(Uint8List.sublistView(bytes, 0, start))
+          ..add(Uint8List.sublistView(bytes, end)))
+        .takeBytes();
 
 /// Take [texts] out of [bytes] one after the other, as [takeEntry] does.
 ///
@@ -190,8 +204,22 @@ TakenEntry takeEntries(
   final bool withLinesAbove = true,
 }) {
   final log = BytesBuilder(copy: false);
-  var rest = bytes;
-  for (var i = 0; i < texts.length; i++) {
+  final bom = _bomLength(bytes);
+  // NOTE: the texts are usually the first ones of the list, in order: then only the offset of what is
+  // left is moved, and the list is copied once. (it was copied once for each text)
+  var from = bom;
+  var taken = 0;
+  while (withLinesAbove && taken < texts.length) {
+    // NOTE: bytes like a BOM at the head of what is left are read as a BOM by [takeEntry].
+    if (bom == 0 && _bomLength(Uint8List.sublistView(bytes, from)) != 0) break;
+    final first = _findEntryFrom(bytes, from);
+    if (first == null || first.text != texts[taken]) break;
+    _logEntry(log, bytes, from, first, skipReasons[taken]);
+    from = first.end;
+    taken++;
+  }
+  var rest = from == bom ? bytes : _cut(bytes, bom, from);
+  for (var i = taken; i < texts.length; i++) {
     final taken = takeEntry(
       rest,
       texts[i],
@@ -211,7 +239,18 @@ String _logText(final String text, final String? skipReason) =>
 
 bool _sameBytes(final Uint8List a, final Uint8List b) {
   if (a.length != b.length) return false;
-  for (var i = 0; i < a.length; i++) {
+  var from = 0;
+  // NOTE: 8 bytes at a time: the whole list is compared each time a text is taken out of it.
+  if (a.offsetInBytes % 8 == 0 && b.offsetInBytes % 8 == 0) {
+    final words = a.length ~/ 8;
+    final a8 = a.buffer.asUint64List(a.offsetInBytes, words);
+    final b8 = b.buffer.asUint64List(b.offsetInBytes, words);
+    for (var i = 0; i < words; i++) {
+      if (a8[i] != b8[i]) return false;
+    }
+    from = words * 8;
+  }
+  for (var i = from; i < a.length; i++) {
     if (a[i] != b[i]) return false;
   }
   return true;
