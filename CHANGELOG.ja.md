@@ -6,10 +6,11 @@
 
 ## 5.3.0+nikque.24
 
-長い `learning_list.txt` を使うときの、edax_runner 自身の処理を速くしました。タグは `v5.3.0-nikque.24`、libedax：【公開時に記入】。
+同梱の libedax を更新し、長い `learning_list.txt` を使うときの edax_runner の処理を速くしました。タグは `v5.3.0-nikque.24`、libedax：[Edax 4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38)。
 
 **変更**
 
+- 同梱の libedax は、大きな book の読み込み、negamax、`book fix` などが速くなりました。book のメモリも減りました（1 局面 48 バイト → 32 バイト）。（Edax の修正一覧：[nikque.38](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.38/RELEASE-NOTES.ja.md#v455-nikque38)）
 - 学習が済んだ行を `learning_list.txt` から消す処理を速くしました。10 万行（約 6.8 MB）の一覧で 640 行を 32 行ずつ消すと、edax_runner の CPU 時間は約 2.2 秒から約 0.84 秒になります。200 行を 1 行ずつ消すと、約 5.1 秒から約 4.5 秒になります。
 - 短い一覧では、差はほとんどありません。学習の時間のほとんどは libedax の中の探索と book の処理です。
 
@@ -17,8 +18,10 @@
 
 - `learning_list.txt` と `learned_log.txt` の中身は、前の版と同じ結果になります。
 - 既存の `learning_list.txt`、`config.ini`、`eval.dat`、book を引き続き使えます。
+- libedax の高速化では、学習でできる book は変わりません（スレッドの数と設定が同じで、`book-reproducible = on` のとき）。
+- libedax の探索の不具合の修正で、評価値がまれに変わることがあります。
 
-**未確認**：Linux・macOS の実機での実行。
+**未確認**：速さとメモリ、Linux・macOS の実機での実行。
 
 [検証記録](docs/validation/changelog.ja.md#530nikque24)
 

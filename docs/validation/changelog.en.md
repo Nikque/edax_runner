@@ -6,8 +6,16 @@ The tests and measurements done for the versions of this fork, moved unchanged f
 
 ## 5.3.0+nikque.24
 
-- 【公開時に記入：the bundled libedax and the checks with its DLLs】
+- The engine source is [Edax v4.5.5-nikque.38](https://github.com/Nikque/edax-reversi-AVX/tree/154e7c614a6f07376f0a3a9c0ad01238c695724b) (commit `154e7c614a6f07376f0a3a9c0ad01238c695724b`). `bin/config.ini` (the source of `config.ini`), the public API header and the evaluation file are the same as in the previous release.
+- The three Windows DLLs are PGO builds (`/LTCG:PGO`). Their SHA-256 are:
+  - `libedax-x64-v4.dll`: `8edaeacafa4b9b322cb8a977c94f5ffed851bb2929de0f3f1b09d8b6341b5c91`
+  - `libedax-x64-v3.dll`: `0e3ba0db4133cdeb97a46381a1e74cc5dd5626a606a91c1e0614ad73b50157c7`
+  - `libedax-x64.dll`: `e1955c78a544c78d52fec409a0bc87d9caa7ab05e7a9b1463bb0996581578b32`
+- 【公開時に記入：CI URL, SHA-256 and checks of the Linux and macOS libraries】
 - Dart formatting, static analysis and all 40 tests passed on Windows.
+- With a locally built executable, each of the three DLLs was chosen and learned a list with 8 games, a `[1 1]` deviate, `fix`, an illegal move and `exit`. Learning 3 games at the same time, continuing after Ctrl+C and after a kill, broken lists and a folder with Japanese characters and spaces were also checked.
+- The books learned from the same list with one thread and `book-reproducible on` were the same in every position as with the DLL of 5.3.0+nikque.23 (nikque.36): 214 positions from an empty book, 270,798 positions from a book of 11.9 MB. A second run gave the same books.
+- Compared with the DLL of nikque.37, both books differed only in the leaf move of one position.
 - The handling of the list before and after the change was compared with 300,000 random lists (900,000 comparisons), with no difference.
 - The breakdown of the time was measured on Windows with one CPU and the libedax DLL of nikque.37. edax_runner itself took about 0.3% of the total with a list of 8 lines, and about 1.3% with a list of 100,000 lines.
 - The time to remove lines was measured with the executables before and after the change, on lines with an illegal move (nothing is learned, the lines are only removed): the DLL of nikque.37, one CPU, the median of 5 alternating runs each. With a list of 100 lines the difference was within the noise of the measurement.

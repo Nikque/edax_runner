@@ -6,8 +6,16 @@
 
 ## 5.3.0+nikque.24
 
-- 【公開時に記入：同梱する libedax の版と、その DLL での確認】
+- エンジンのソースは [Edax v4.5.5-nikque.38](https://github.com/Nikque/edax-reversi-AVX/tree/154e7c614a6f07376f0a3a9c0ad01238c695724b) です（commit `154e7c614a6f07376f0a3a9c0ad01238c695724b`）。`config.ini` の元の `bin/config.ini`、公開 API のヘッダー、評価ファイルは前版と同じです。
+- Windows の 3 本は、PGO でビルドした DLL（`/LTCG:PGO`）です。SHA-256 は次のとおりです。
+  - `libedax-x64-v4.dll`：`8edaeacafa4b9b322cb8a977c94f5ffed851bb2929de0f3f1b09d8b6341b5c91`
+  - `libedax-x64-v3.dll`：`0e3ba0db4133cdeb97a46381a1e74cc5dd5626a606a91c1e0614ad73b50157c7`
+  - `libedax-x64.dll`：`e1955c78a544c78d52fec409a0bc87d9caa7ab05e7a9b1463bb0996581578b32`
+- 【公開時に記入：Linux・macOS のライブラリの CI の URL、SHA-256、確認の結果】
 - Dart の整形、静的解析、テスト 40 項目が Windows で通りました。
+- ローカルでビルドした実行ファイルで、3 本の DLL がそれぞれ選ばれて学習できました。8 行の学習、`[1 1]` の deviate、`fix`、打てない手、`exit` を含む一覧を使いました。3 本の同時学習、Ctrl+C と強制終了の後の続き、壊れた一覧、日本語と空白を含むフォルダーも確かめました。
+- 同じ一覧を 1 スレッド・`book-reproducible on` で学習した book は、5.3.0+nikque.23 の DLL（nikque.36）と全局面で同じでした（空の book から 214 局面、11.9 MB の book から 270,798 局面）。2 回流しても同じでした。
+- nikque.37 の DLL とは、どちらの book も 1 局面の葉の手だけが違いました。
 - 直す前と後の一覧の処理を、乱数で作った一覧 30 万個（90 万回の比較）で突き合わせ、差はありませんでした。
 - 時間の内訳は Windows の 1 CPU、libedax は nikque.37 の DLL で測りました。runner 自身の分は、8 行の一覧で全体の約 0.3%、10 万行の一覧で約 1.3% でした。
 - 行を消す時間は、公開前の実行ファイルに不正な手の行を読ませて測りました（学習はせず、行を消すだけになります）。nikque.37 の DLL、1 CPU、前後を交互に 5 回ずつの中央値です。100 行の一覧では、差は測定の揺れの中でした。

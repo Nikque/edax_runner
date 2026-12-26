@@ -6,10 +6,11 @@ Versions of this fork. The history of the original edax_runner (5.3.0 and earlie
 
 ## 5.3.0+nikque.24
 
-This release makes edax_runner itself faster with a long `learning_list.txt`. The tag is `v5.3.0-nikque.24`, libedax: 【公開時に記入】.
+This release updates the bundled libedax and makes edax_runner faster with a long `learning_list.txt`. The tag is `v5.3.0-nikque.24`, libedax: [Edax 4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38).
 
 **Changes**
 
+- With the bundled libedax, loading a large book, negamax, `book fix` and other book commands are faster. A book also uses less memory (48 to 32 bytes per position). (Edax release notes: [nikque.38](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.38/RELEASE-NOTES.md#v455-nikque38))
 - Removing learned lines from `learning_list.txt` is faster. With a list of 100,000 lines (about 6.8 MB), removing 640 lines 32 at a time takes about 0.84 s of edax_runner CPU time instead of about 2.2 s. Removing 200 lines one at a time takes about 4.5 s instead of about 5.1 s.
 - A short list shows almost no difference. Nearly all of the learning time is spent by libedax in the search and the book.
 
@@ -17,8 +18,10 @@ This release makes edax_runner itself faster with a long `learning_list.txt`. Th
 
 - `learning_list.txt` and `learned_log.txt` get the same contents as with the previous version.
 - Existing `learning_list.txt`, `config.ini`, `eval.dat` and books can still be used.
+- The speed-ups of libedax do not change the learned books (with the same number of threads and settings, and `book-reproducible = on`).
+- The fixes of search bugs in libedax can change an evaluation in rare cases.
 
-**Not checked**: runs on real Linux and macOS machines.
+**Not checked**: speed and memory; runs on real Linux and macOS machines.
 
 [Tests and measurements](docs/validation/changelog.en.md#530nikque24)
 
