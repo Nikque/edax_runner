@@ -11,7 +11,12 @@
   - `libedax-x64-v4.dll`：`8edaeacafa4b9b322cb8a977c94f5ffed851bb2929de0f3f1b09d8b6341b5c91`
   - `libedax-x64-v3.dll`：`0e3ba0db4133cdeb97a46381a1e74cc5dd5626a606a91c1e0614ad73b50157c7`
   - `libedax-x64.dll`：`e1955c78a544c78d52fec409a0bc87d9caa7ab05e7a9b1463bb0996581578b32`
-- 【公開時に記入：Linux・macOS のライブラリの CI の URL、SHA-256、確認の結果】
+- Linux のライブラリ 3 本は、同じ commit から PGO でビルドしました（[CI](https://github.com/Nikque/edax_runner/actions/runs/51910042540)）。必要な glibc は 2.34 以降で、前の版と同じです。libedax の API のテスト 260 件はすべて通りました。
+  - `libedax.so`：`34e624adba5db085175789a82a1a50c12ee63b44986667ce55cadd0bf8054f94`
+  - `libedax-v3.so`：`0cd2323fbee7657fb0e239ad8dd6c6c8efb14b04f1f65a0dd935038934ba7eb2`
+  - `libedax-v4.so`：`d6600832e0687b207ecac686faf6770905fe38168077427b0b08d01c4813d2cf`
+- macOS のライブラリは、C 版 nikque.38 の [CI](https://github.com/Nikque/edax-reversi-AVX/actions/runs/51909724269) で PGO でビルドしたものです。Apple シリコンと Intel の両方に対応しています。
+  - `libedax.universal.dylib`：`5adc40865a87a0226dc1d07fc350e7a96feedd64198022877879a684a4f83d18`
 - Dart の整形、静的解析、テスト 40 項目が Windows で通りました。
 - ローカルでビルドした実行ファイルで、3 本の DLL がそれぞれ選ばれて学習できました。8 行の学習、`[1 1]` の deviate、`fix`、打てない手、`exit` を含む一覧を使いました。3 本の同時学習、Ctrl+C と強制終了の後の続き、壊れた一覧、日本語と空白を含むフォルダーも確かめました。
 - 同じ一覧を 1 スレッド・`book-reproducible on` で学習した book は、5.3.0+nikque.23 の DLL（nikque.36）と全局面で同じでした（空の book から 214 局面、11.9 MB の book から 270,798 局面）。2 回流しても同じでした。
