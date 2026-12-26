@@ -4,6 +4,17 @@
 
 The tests and measurements done for the versions of this fork, moved unchanged from [CHANGELOG.md](../../CHANGELOG.md). What changed in each version is in [CHANGELOG.md](../../CHANGELOG.md).
 
+## 5.3.0+nikque.24
+
+- 【公開時に記入：the bundled libedax and the checks with its DLLs】
+- Dart formatting, static analysis and all 40 tests passed on Windows.
+- The handling of the list before and after the change was compared with 300,000 random lists (900,000 comparisons), with no difference.
+- The breakdown of the time was measured on Windows with one CPU and the libedax DLL of nikque.37. edax_runner itself took about 0.3% of the total with a list of 8 lines, and about 1.3% with a list of 100,000 lines.
+- The time to remove lines was measured with the executables before and after the change, on lines with an illegal move (nothing is learned, the lines are only removed): the DLL of nikque.37, one CPU, the median of 5 alternating runs each. With a list of 100 lines the difference was within the noise of the measurement.
+- With the DLLs of nikque.36 and nikque.37, a list of 8 lines was learned with one thread and `book-reproducible on`. Before and after the change, `learning_list.txt` and `learned_log.txt` were the same, and the books differed only in the time of the save.
+
+---
+
 ## 5.3.0+nikque.23
 
 - The engine source is [Edax v4.5.5-nikque.36](https://github.com/Nikque/edax-reversi-AVX/tree/05e04ed80a6e10d35f44bd15ea2911b5ff58c941). Its public API header and the `bin/config.ini` that the bundled `config.ini` comes from are the same as in the previous version. So are the evaluation weights.

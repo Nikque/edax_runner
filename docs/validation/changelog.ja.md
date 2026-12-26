@@ -4,6 +4,17 @@
 
 この fork の各版で行ったテストと実測の記録です。[CHANGELOG.ja.md](../../CHANGELOG.ja.md) から、そのまま移しました。各版で何が変わったかは [CHANGELOG.ja.md](../../CHANGELOG.ja.md) にあります。
 
+## 5.3.0+nikque.24
+
+- 【公開時に記入：同梱する libedax の版と、その DLL での確認】
+- Dart の整形、静的解析、テスト 40 項目が Windows で通りました。
+- 直す前と後の一覧の処理を、乱数で作った一覧 30 万個（90 万回の比較）で突き合わせ、差はありませんでした。
+- 時間の内訳は Windows の 1 CPU、libedax は nikque.37 の DLL で測りました。runner 自身の分は、8 行の一覧で全体の約 0.3%、10 万行の一覧で約 1.3% でした。
+- 行を消す時間は、公開前の実行ファイルに不正な手の行を読ませて測りました（学習はせず、行を消すだけになります）。nikque.37 の DLL、1 CPU、前後を交互に 5 回ずつの中央値です。100 行の一覧では、差は測定の揺れの中でした。
+- nikque.36 と nikque.37 の DLL で、8 行の一覧を 1 スレッド・`book-reproducible on` で学習しました。直す前と後で `learning_list.txt` と `learned_log.txt` は同じで、book の違いは保存した時刻だけでした。
+
+---
+
 ## 5.3.0+nikque.23
 
 - エンジンのソースは [Edax v4.5.5-nikque.36](https://github.com/Nikque/edax-reversi-AVX/tree/05e04ed80a6e10d35f44bd15ea2911b5ff58c941) です。公開 API のヘッダーと、runner が配る `config.ini` の元の `bin/config.ini` は前版と同じです。評価ファイルも同じです。

@@ -4,6 +4,26 @@
 
 Versions of this fork. The history of the original edax_runner (5.3.0 and earlier) follows below. The tests and measurements are in [docs/validation/changelog.en.md](docs/validation/changelog.en.md).
 
+## 5.3.0+nikque.24
+
+This release makes edax_runner itself faster with a long `learning_list.txt`. The tag is `v5.3.0-nikque.24`, libedax: 【公開時に記入】.
+
+**Changes**
+
+- Removing learned lines from `learning_list.txt` is faster. With a list of 100,000 lines (about 6.8 MB), removing 640 lines 32 at a time takes about 0.84 s of edax_runner CPU time instead of about 2.2 s. Removing 200 lines one at a time takes about 4.5 s instead of about 5.1 s.
+- A short list shows almost no difference. Nearly all of the learning time is spent by libedax in the search and the book.
+
+**Compatibility**
+
+- `learning_list.txt` and `learned_log.txt` get the same contents as with the previous version.
+- Existing `learning_list.txt`, `config.ini`, `eval.dat` and books can still be used.
+
+**Not checked**: runs on real Linux and macOS machines.
+
+[Tests and measurements](docs/validation/changelog.en.md#530nikque24)
+
+---
+
 ## 5.3.0+nikque.23
 
 This release bundles libedax from [Edax 4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36). The tag is `v5.3.0-nikque.23`.

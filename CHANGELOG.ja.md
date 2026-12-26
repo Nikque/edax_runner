@@ -4,6 +4,26 @@
 
 この fork（[Nikque/edax_runner](https://github.com/Nikque/edax_runner)）の版だけを日本語で載せています。元の edax_runner の履歴（5.3.0 以前）は [CHANGELOG.md](CHANGELOG.md) にあります。テストと実測の記録は [docs/validation/changelog.ja.md](docs/validation/changelog.ja.md) にあります。
 
+## 5.3.0+nikque.24
+
+長い `learning_list.txt` を使うときの、edax_runner 自身の処理を速くしました。タグは `v5.3.0-nikque.24`、libedax：【公開時に記入】。
+
+**変更**
+
+- 学習が済んだ行を `learning_list.txt` から消す処理を速くしました。10 万行（約 6.8 MB）の一覧で 640 行を 32 行ずつ消すと、edax_runner の CPU 時間は約 2.2 秒から約 0.84 秒になります。200 行を 1 行ずつ消すと、約 5.1 秒から約 4.5 秒になります。
+- 短い一覧では、差はほとんどありません。学習の時間のほとんどは libedax の中の探索と book の処理です。
+
+**互換性**
+
+- `learning_list.txt` と `learned_log.txt` の中身は、前の版と同じ結果になります。
+- 既存の `learning_list.txt`、`config.ini`、`eval.dat`、book を引き続き使えます。
+
+**未確認**：Linux・macOS の実機での実行。
+
+[検証記録](docs/validation/changelog.ja.md#530nikque24)
+
+---
+
 ## 5.3.0+nikque.23
 
 同梱の libedax を [Edax 4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) に更新しました。タグは `v5.3.0-nikque.23` です。
