@@ -11,7 +11,7 @@
 **変更**
 
 - 同梱の libedax は、大きな book の読み込み、negamax、`book fix` などが速くなりました。book のメモリも減りました（1 局面 48 バイト → 32 バイト）。（Edax の修正一覧：[nikque.38](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.38/RELEASE-NOTES.ja.md#v455-nikque38)）
-- 学習が済んだ行を `learning_list.txt` から消す処理を速くしました。10 万行（約 6.8 MB）の一覧で 640 行を 32 行ずつ消すと、edax_runner の CPU 時間は約 2.2 秒から約 0.84 秒になります。200 行を 1 行ずつ消すと、約 5.1 秒から約 4.5 秒になります。
+- 学習が済んだ行を `learning_list.txt` から消す処理を速くしました。10 万行（約 6.8 MB）の一覧で 640 行を 32 行ずつ消すと、edax_runner の CPU 時間は約 1.5 秒から約 0.61 秒になります。200 行を 1 行ずつ消すと、約 3.8 秒から約 3.0 秒になります。
 - 短い一覧では、差はほとんどありません。学習の時間のほとんどは libedax の中の探索と book の処理です。
 
 **互換性**

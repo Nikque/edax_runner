@@ -11,7 +11,7 @@ This release updates the bundled libedax and makes edax_runner faster with a lon
 **Changes**
 
 - With the bundled libedax, loading a large book, negamax, `book fix` and other book commands are faster. A book also uses less memory (48 to 32 bytes per position). (Edax release notes: [nikque.38](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.38/RELEASE-NOTES.md#v455-nikque38))
-- Removing learned lines from `learning_list.txt` is faster. With a list of 100,000 lines (about 6.8 MB), removing 640 lines 32 at a time takes about 0.84 s of edax_runner CPU time instead of about 2.2 s. Removing 200 lines one at a time takes about 4.5 s instead of about 5.1 s.
+- Removing learned lines from `learning_list.txt` is faster. With a list of 100,000 lines (about 6.8 MB), removing 640 lines 32 at a time takes about 0.61 s of edax_runner CPU time instead of about 1.5 s. Removing 200 lines one at a time takes about 3.0 s instead of about 3.8 s.
 - A short list shows almost no difference. Nearly all of the learning time is spent by libedax in the search and the book.
 
 **Compatibility**

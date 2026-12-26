@@ -15,11 +15,11 @@ The tests and measurements done for the versions of this fork, moved unchanged f
 - Dart formatting, static analysis and all 40 tests passed on Windows.
 - With a locally built executable, each of the three DLLs was chosen and learned a list with 8 games, a `[1 1]` deviate, `fix`, an illegal move and `exit`. Learning 3 games at the same time, continuing after Ctrl+C and after a kill, broken lists and a folder with Japanese characters and spaces were also checked.
 - The books learned from the same list with one thread and `book-reproducible on` were the same in every position as with the DLL of 5.3.0+nikque.23 (nikque.36): 214 positions from an empty book, 270,798 positions from a book of 11.9 MB. A second run gave the same books.
-- Compared with the DLL of nikque.37, both books differed only in the leaf move of one position.
+- The books were also the same in every position as with the released DLLs of nikque.36 and nikque.37 (both books).
 - The handling of the list before and after the change was compared with 300,000 random lists (900,000 comparisons), with no difference.
-- The breakdown of the time was measured on Windows with one CPU and the libedax DLL of nikque.37. edax_runner itself took about 0.3% of the total with a list of 8 lines, and about 1.3% with a list of 100,000 lines.
-- The time to remove lines was measured with the executables before and after the change, on lines with an illegal move (nothing is learned, the lines are only removed): the DLL of nikque.37, one CPU, the median of 5 alternating runs each. With a list of 100 lines the difference was within the noise of the measurement.
-- With the DLLs of nikque.36 and nikque.37, a list of 8 lines was learned with one thread and `book-reproducible on`. Before and after the change, `learning_list.txt` and `learned_log.txt` were the same, and the books differed only in the time of the save.
+- The breakdown of the time was measured on Windows with one CPU and the bundled DLL of nikque.38. edax_runner itself took about 0.4 to 0.6% of the total with a list of 8 lines, and about 1.5% with a list of 100,000 lines.
+- The time to remove lines was measured with the executables before and after the change, on lines with an illegal move (nothing is learned, the lines are only removed): the DLL of nikque.38, one CPU, the median CPU time of 5 alternating runs each. With a list of 100 lines the difference was within the noise of the measurement, and so was the difference in the time to learn 8 lines.
+- With the DLLs of nikque.36 and nikque.38, a list including a deviate and `fix` was learned with one thread and `book-reproducible on`. Before and after the change, `learning_list.txt` and `learned_log.txt` were the same, and the books differed only in the time of the save.
 
 ---
 
