@@ -4,6 +4,22 @@
 
 Versions of this fork. The history of the original edax_runner (5.3.0 and earlier) follows below. The tests and measurements are in [docs/validation/changelog.en.md](docs/validation/changelog.en.md).
 
+## 5.3.0+nikque.25
+
+This release updates the bundled libedax to [Edax 4.5.5 nikque.39](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.39). The tag is `v5.3.0-nikque.25`. edax_runner itself works as in 5.3.0+nikque.24.
+
+**Changes**
+
+- The bundled libedax fixes books that could be lost when a save failed. Saving a large book with several threads failed when the memory was short (a bug of nikque.38); it is now written by one thread. (Edax release notes: [nikque.39](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.39/RELEASE-NOTES.md#v455-nikque39))
+- Without memory for the table of win, draw and loss counts, the program could end and lose the unsaved book.
+
+**Compatibility**
+
+- Existing `learning_list.txt`, `config.ini`, `eval.dat` and books can still be used.
+- The results of the search and the learned books are the same as with the previous version.
+
+**Not checked**: running on real Linux and macOS machines.
+
 ## 5.3.0+nikque.24
 
 This release updates the bundled libedax and makes edax_runner faster with a long `learning_list.txt`. The tag is `v5.3.0-nikque.24`, libedax: [Edax 4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38).

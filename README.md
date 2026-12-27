@@ -206,6 +206,7 @@ Other changes:
 
 | edax_runner | Edax | |
 | :-- | :-- | :-- |
+| [5.3.0+nikque.25](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.25) | [4.5.5 nikque.39](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.39) | libedax with fixes for books that could be lost when a save failed |
 | [5.3.0+nikque.24](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.24) | [4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38) | libedax with faster book commands and less memory for books. Faster removal of learned lines from a long `learning_list.txt`. |
 | [5.3.0+nikque.23](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.23) | [4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) | libedax with the fix of the slowdown of exact searches with no selectivity (reported by Toshihiko Okuhara). |
 | [5.3.0+nikque.22](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.22) | [4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35) | libedax with the changes of Toshihiko Okuhara: no AVX2 gather instructions, less memory in the AVX-512 build. |

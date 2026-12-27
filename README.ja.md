@@ -206,6 +206,7 @@ libedax は、CPU の世代ごとにビルドしてあります。Windows と Li
 
 | edax_runner | Edax | |
 | :-- | :-- | :-- |
+| [5.3.0+nikque.25](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.25) | [4.5.5 nikque.39](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.39) | book の保存が失敗したときの不具合を直した libedax に更新 |
 | [5.3.0+nikque.24](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.24) | [4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38) | 大きな book の処理が速く、book のメモリが少ない libedax に更新。長い `learning_list.txt` で、学習済みの行を消す処理も速くした。 |
 | [5.3.0+nikque.23](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.23) | [4.5.5 nikque.36](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.36) | 選択なしの完全読みの遅れを直した libedax に更新（奥原俊彦さんに知らせていただいた遅れ）。 |
 | [5.3.0+nikque.22](https://github.com/Nikque/edax_runner/releases/tag/v5.3.0-nikque.22) | [4.5.5 nikque.35](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.35) | 奥原俊彦さんの変更を取り込んだ libedax に更新。AVX2 版は gather 命令を使わず、AVX-512 版はメモリが減る。 |

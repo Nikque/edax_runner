@@ -4,6 +4,24 @@
 
 この fork の各版で行ったテストと実測の記録です。[CHANGELOG.ja.md](../../CHANGELOG.ja.md) から、そのまま移しました。各版で何が変わったかは [CHANGELOG.ja.md](../../CHANGELOG.ja.md) にあります。
 
+## 5.3.0+nikque.25
+
+- エンジンのソースは [Edax v4.5.5-nikque.39](https://github.com/Nikque/edax-reversi-AVX/tree/7ce7724fd30db6de4c9866bf2d68335d066eb89f) です（commit `7ce7724fd30db6de4c9866bf2d68335d066eb89f`）。`config.ini` の元の `bin/config.ini`、公開 API のヘッダー、評価ファイルは前版と同じです。
+- Windows の 3 本は、PGO でビルドした DLL（`/LTCG:PGO`）です。SHA-256 は次のとおりです。
+  - `libedax-x64-v4.dll`：`31329c71cb118fee2183c2a56b92264c19e43985d0339e0962e5cea66291bc3c`
+  - `libedax-x64-v3.dll`：`20a933ebd2b955b60f414aa2ba83f2ca3f2186d85c9e5b225b492d6b07ce203b`
+  - `libedax-x64.dll`：`d3465109506c27d154340d5d4a39b3bfcfba47e6f86ac5e9d8c738d04f6d9e6b`
+- Linux のライブラリ 3 本は、同じ commit から PGO でビルドしました（[CI](https://github.com/Nikque/edax_runner/actions/runs/52060273802)）。必要な glibc は 2.34 以降で、前の版と同じです。libedax の API のテスト 260 件はすべて通りました。
+  - `libedax.so`：`9fb34e985e3f14d53b74490f0f0211932b026c880d328f35bf8ad23b46c3321e`
+  - `libedax-v3.so`：`1e3870d6a7de2d0c9c19fd9f7b7f69bb55cec8426e5c7f41d9f4a4c8633372f6`
+  - `libedax-v4.so`：`8d25a079a57065c44c205c965f7e02622c7ac52030df8a89dafde4f7a6846a20`
+- macOS のライブラリは、C 版 nikque.39 の [CI](https://github.com/Nikque/edax-reversi-AVX/actions/runs/52059987199) で PGO でビルドしたものです。Apple シリコンと Intel の両方に対応しています。
+  - `libedax.universal.dylib`：`e624cc6413deb6668b240234f9713aa497210ec6547bde29dc7eaa68b6954a6d`
+- Dart の整形、静的解析、テスト 40 項目が Windows で通りました。
+- ローカルでビルドした実行ファイルで、3 本の DLL がそれぞれ、8 局・`[1 1]` の deviate・`fix`・打てない手を含む一覧を学習しました。1 スレッド・`book-reproducible on` で、できた book は 5.3.0+nikque.24 の DLL（nikque.38）と、保存の時刻のほかは同じでした（3 本とも）。
+
+---
+
 ## 5.3.0+nikque.24
 
 - エンジンのソースは [Edax v4.5.5-nikque.38](https://github.com/Nikque/edax-reversi-AVX/tree/154e7c614a6f07376f0a3a9c0ad01238c695724b) です（commit `154e7c614a6f07376f0a3a9c0ad01238c695724b`）。`config.ini` の元の `bin/config.ini`、公開 API のヘッダー、評価ファイルは前版と同じです。

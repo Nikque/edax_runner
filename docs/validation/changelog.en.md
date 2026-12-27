@@ -4,6 +4,24 @@
 
 The tests and measurements done for the versions of this fork, moved unchanged from [CHANGELOG.md](../../CHANGELOG.md). What changed in each version is in [CHANGELOG.md](../../CHANGELOG.md).
 
+## 5.3.0+nikque.25
+
+- The engine source is [Edax v4.5.5-nikque.39](https://github.com/Nikque/edax-reversi-AVX/tree/7ce7724fd30db6de4c9866bf2d68335d066eb89f) (commit `7ce7724fd30db6de4c9866bf2d68335d066eb89f`). `bin/config.ini` (the source of `config.ini`), the header of the public API and the evaluation file are the same as in the previous version.
+- The three Windows DLLs are PGO builds (`/LTCG:PGO`). Their SHA-256 are:
+  - `libedax-x64-v4.dll`: `31329c71cb118fee2183c2a56b92264c19e43985d0339e0962e5cea66291bc3c`
+  - `libedax-x64-v3.dll`: `20a933ebd2b955b60f414aa2ba83f2ca3f2186d85c9e5b225b492d6b07ce203b`
+  - `libedax-x64.dll`: `d3465109506c27d154340d5d4a39b3bfcfba47e6f86ac5e9d8c738d04f6d9e6b`
+- The three Linux libraries are PGO builds of the same commit ([CI](https://github.com/Nikque/edax_runner/actions/runs/52060273802)). They need glibc 2.34 or later, as before. All 260 checks of the libedax API passed.
+  - `libedax.so`: `9fb34e985e3f14d53b74490f0f0211932b026c880d328f35bf8ad23b46c3321e`
+  - `libedax-v3.so`: `1e3870d6a7de2d0c9c19fd9f7b7f69bb55cec8426e5c7f41d9f4a4c8633372f6`
+  - `libedax-v4.so`: `8d25a079a57065c44c205c965f7e02622c7ac52030df8a89dafde4f7a6846a20`
+- The macOS library is a PGO build from the [CI](https://github.com/Nikque/edax-reversi-AVX/actions/runs/52059987199) of the C version nikque.39. It supports both Apple silicon and Intel.
+  - `libedax.universal.dylib`: `e624cc6413deb6668b240234f9713aa497210ec6547bde29dc7eaa68b6954a6d`
+- Dart formatting, static analysis and all 40 tests passed on Windows.
+- With a locally built executable, each of the three DLLs learned a list with 8 games, a `[1 1]` deviate, `fix` and an illegal move. With one thread and `book-reproducible on`, the books were the same as with the DLLs of 5.3.0+nikque.24 (nikque.38) but for the time of the save (all three).
+
+---
+
 ## 5.3.0+nikque.24
 
 - The engine source is [Edax v4.5.5-nikque.38](https://github.com/Nikque/edax-reversi-AVX/tree/154e7c614a6f07376f0a3a9c0ad01238c695724b) (commit `154e7c614a6f07376f0a3a9c0ad01238c695724b`). `bin/config.ini` (the source of `config.ini`), the public API header and the evaluation file are the same as in the previous release.

@@ -4,6 +4,22 @@
 
 この fork（[Nikque/edax_runner](https://github.com/Nikque/edax_runner)）の版だけを日本語で載せています。元の edax_runner の履歴（5.3.0 以前）は [CHANGELOG.md](CHANGELOG.md) にあります。テストと実測の記録は [docs/validation/changelog.ja.md](docs/validation/changelog.ja.md) にあります。
 
+## 5.3.0+nikque.25
+
+同梱の libedax を [Edax 4.5.5 nikque.39](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.39) に更新しました。タグは `v5.3.0-nikque.25` です。edax_runner の処理は 5.3.0+nikque.24 と同じです。
+
+**変更**
+
+- 同梱の libedax は、book の保存が失敗したときの不具合を直した版です。大きな book を複数のスレッドで保存するとき、メモリが足りないと保存できませんでした（nikque.38 で入った不具合です）。1 つのスレッドで書き出します。（Edax の修正一覧：[nikque.39](https://github.com/Nikque/edax-reversi-AVX/blob/v4.5.5-nikque.39/RELEASE-NOTES.ja.md#v455-nikque39)）
+- 勝敗数の表のメモリが足りないとき、その場で終了し、未保存の book を失うことがありました。
+
+**互換性**
+
+- 既存の `learning_list.txt`、`config.ini`、`eval.dat`、book を引き続き使えます。
+- 探索の結果と、学習でできる book は、前の版と同じです。
+
+**未確認**：Linux・macOS の実機での実行。
+
 ## 5.3.0+nikque.24
 
 同梱の libedax を更新し、長い `learning_list.txt` を使うときの edax_runner の処理を速くしました。タグは `v5.3.0-nikque.24`、libedax：[Edax 4.5.5 nikque.38](https://github.com/Nikque/edax-reversi-AVX/releases/tag/v4.5.5-nikque.38)。
